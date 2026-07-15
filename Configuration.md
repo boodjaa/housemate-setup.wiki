@@ -43,11 +43,14 @@
 
 ### `pai`
 **Depends:** `python311`. Installed automatically when pai is enabled.
+
 **Note:** The `python311` dependency is built from source, which takes ~30 minutes. Do not worry if it looks stuck.
 * `serial_port` (String) - The path to the serial port, find using `dmesg | grep tty` and looking for which `/dev/ttyUSBX` includes: `FTDI USB Serial Device converter` or similar
 * `pc_password` (Number) - Panel PC password (e.g 0000)
 * `mqtt_host` (String) - IP of mqtt server to publish to (likely 127.0.0.1)
 * `interface_password` (String) - set to 'paradox' by default
+
+**Note:** Only auto-configures serial connections. IP150 connections need to be configured manually after install in `/etc/pai/pai.conf`.
 
 ### `aqualinkd`
 * `panel_type` (String) - Aqualink panel type, such as RS-8 Combo

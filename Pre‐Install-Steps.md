@@ -2,7 +2,7 @@
 Image latest Raspberry Pi OS.
 
 Create user
-- Username: `admin`
+- Username: `admin` <- Script is hard-coded to expect this username
 
 ## Obtaining Script
 Download the script
@@ -14,3 +14,4 @@ Enter script directory
 Create a config
 - Use the template: `cp config.example.yaml config.yaml`
 - Or use your own
+- See [Configuring Script](Configuration) for config guide

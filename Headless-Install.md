@@ -13,4 +13,4 @@ Using the [Raspberry Pi Imager](https://www.raspberrypi.com/software/),
 Once the image has been written, power on the Pi. Find its IP address on the network.
 
 9. Connect via SSH: `ssh admin@192.168.x.x`
-10. Proceed to [Obtaining the Script](Pre-Install-Steps#obtaining-script)
+10. Proceed to [Obtaining the Script](Pre‐Install-Steps#obtaining-script)

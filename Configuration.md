@@ -80,8 +80,6 @@ To manually choose the child bridge port: `bridge_port: 12345`
 
 **Configuring Alarm Systems:**
 
-**Supported types and their fields:**
-
 **YAML example:**
 
 ```yaml

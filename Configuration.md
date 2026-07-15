@@ -76,7 +76,7 @@ To manually choose the child bridge port: `bridge_port: 12345`
 
 ## Mqttthing (Plugin-specific)
 
-`homebridge-mqttthing` has a unique config handler that a flat mapping can't express.
+`homebridge-mqttthing` has a unique config handler that a flat mapping can't express because it uses `snake_case` instead of `camelCase`.
 
 **Configuring Alarm Systems:**
 

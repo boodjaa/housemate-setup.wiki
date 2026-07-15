@@ -69,11 +69,12 @@
 
 You can skip this if you intend to restore a Homebridge backup.
 
-### Child Bridges
+## Child Bridges
 Simply add `child_bridge: true` under a plugin's config in YAML.
+
 To manually choose the child bridge port: `bridge_port: 12345`
 
-### Mqttthing (Plugin-specific)
+## Mqttthing (Plugin-specific)
 
 `homebridge-mqttthing` has a unique config handler that a flat mapping can't express.
 
@@ -178,11 +179,7 @@ homebridge-samsung-tizen:
                 name: Netflix
                 value: "3201907018807"
 ```
-Notice the `-` for each new entry.
-
-## Plugins that don't require extra configuration
-Some plugins do not need extra config and just need to be enabled (such as plugins that autodetect accessories), these are:
-* Shelly (`homebridge-2-0-shelly`)
+Note the `-` for each new entry.
 
 ## Full Documentation
 For full configuration schema: [see here](Homebridge-Plugin-Schema)

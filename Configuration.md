@@ -69,21 +69,123 @@
 
 You can skip this if you intend to restore a Homebridge backup.
 
+### Child Bridges
+Simply add `child_bridge: true` under a plugin's config in YAML.
+To manually choose the child bridge port: `bridge_port: 12345`
+
+### Mqttthing (Plugin-specific)
+
+`homebridge-mqttthing` has a unique config handler that a flat mapping can't express.
+
+**Configuring Alarm Systems:**
+
+**Supported types and their fields:**
+
+**YAML example:**
+
+```yaml
+homebridge-mqttthing:
+  enabled: true
+  host: 127.0.0.1:1883
+
+  accessories:
+    paradox_alarm:
+      name: Paradox Alarm
+      type: securitySystem
+      current_state: paradox/states/partitions/Area_1/current_state
+      get_target: paradox/states/partitions/Area_1/target_state
+      set_target: paradox/control/partitions/Area_1
+      target_values:
+        - armed_home
+        - armed_away
+        - armed_night
+        - disarmed
+      current_values:
+        - armed_home
+        - armed_away
+        - armed_night
+        - disarmed
+        - triggered
+      restrict_state:
+        - 0
+        - 1
+        - 2
+        - 3
+
+    zone_1:
+      name: Zone 1
+      type: motionSensor
+      motion_detected: alarm/zones/Zone_01/open
+```
+
 ## Flat-file Configuration
-Any plugins that do not have specific configuration schema can have flat YAML config that will be converted to JSON during installation
+Any plugins that do not have specific configuration schema can have flat YAML config that will be converted to JSON and passed through to the Homebridge config.json during installation
 
 For example, the following YAML config:
 ```yaml
-
+homebridge-kasa-python:
+    enabled: true
+    name: KasaPython
+    polling_interval: 5
+    discovery_polling_interval: 300
+    offline_interval: 7
 ```
 Will become:
 ```json
-
+{
+    "name": "KasaPython",
+    "pollingInterval": 5,
+    "discoveryPollingInterval": 300,
+    "offlineInterval": 7,
+    "platform": "KasaPython"
+}
 ```
+The `platform` line is added automatically and not needed in YAML.
+
+#### Plugins with multiple (manually-configured) devices
+
+Plugins that manage multiple devices under one platform, such as `homebridge-camera-ffmpeg` need to be defined under a YAML list to work with the script. For example:
+
+```yaml
+homebridge-camera-ffmpeg:
+    enabled: true
+    name: Camera FFmpeg
+    cameras:
+        - name: Garage Camera
+          motion: false
+          video_config:
+              source: "-i rtsp://user:pass@ip/live"
+        - name: Driveway Cam
+          motion: false
+          video_config:
+              source: "-i rtsp://user:pass@ip/live"
+```
+Or...
+```yaml
+homebridge-samsung-tizen:
+    enabled: true
+    child_bridge: true
+    devices:
+        - api_key: "abc123"
+          device_id: "xyz"
+          name: Living Room TV
+          ip: "129.168.0.123"
+          inputs:
+              - type: input
+                name: Live TV
+                value: digitalTv
+              - type: app
+                name: Netflix
+                value: "3201907018807"
+```
+Notice the `-` for each new entry.
 
 ## Plugins that don't require extra configuration
 Some plugins do not need extra config and just need to be enabled (such as plugins that autodetect accessories), these are:
 * Shelly (`homebridge-2-0-shelly`)
+
+## Full Documentation
+For full configuration schema: [see here](Homebridge-Plugin-Schema)
 
 ***
 

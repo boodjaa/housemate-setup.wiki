@@ -69,6 +69,7 @@
 
 ## Flat-file Configuration
 Any plugins that do not have specific configuration schema can have flat YAML config that will be converted to JSON during installation
+
 For example, the following YAML config:
 ```yaml
 

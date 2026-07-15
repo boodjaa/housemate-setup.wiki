@@ -1,3 +1,10 @@
+## Prepare Pi
+Image latest Raspberry Pi OS.
+
+Create user
+- Username: `admin`
+
+## Obtaining Script
 Download the script
 - `git clone https://github.com/boodjaa/housemate-setup.git`
 

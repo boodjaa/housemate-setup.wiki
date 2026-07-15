@@ -38,10 +38,12 @@
 * `allow_anonymous` (true/false) - Allow unauthenticated connections from other machines
 
 ### `nodered`
+**Note:** Node-RED installation can take a while, up to 15 minutes. Do not worry if it looks stuck.
 * `enabled` (true/false)
 
 ### `pai`
 **Depends:** `python311`. Installed automatically when pai is enabled.
+**Note:** The `python311` dependency is built from source, which takes ~30 minutes. Do not worry if it looks stuck.
 * `serial_port` (String) - The path to the serial port, find using `dmesg | grep tty` and looking for which `/dev/ttyUSBX` includes: `FTDI USB Serial Device converter` or similar
 * `pc_password` (Number) - Panel PC password (e.g 0000)
 * `mqtt_host` (String) - IP of mqtt server to publish to (likely 127.0.0.1)

@@ -81,3 +81,7 @@ Will become:
 ## Plugins that don't require extra configuration
 Some plugins do not need extra config and just need to be enabled (such as plugins that autodetect accessories), these are:
 * Shelly (`homebridge-2-0-shelly`)
+
+***
+
+When finished, move on to [Running the Script](Running-the-Script)

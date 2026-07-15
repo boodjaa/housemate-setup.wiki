@@ -4,6 +4,8 @@ Image latest Raspberry Pi OS.
 Create user
 - Username: `admin` <- Script is hard-coded to expect this username
 
+For a headless install, see [Headless Install](Headless-Install)
+
 ## Obtaining Script
 Download the script
 - `git clone https://github.com/boodjaa/housemate-setup.git`

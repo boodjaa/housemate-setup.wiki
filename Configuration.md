@@ -19,6 +19,7 @@
 * `pin` (String) - Accessory pairing code for HomeKit
 * `ui_port` (Number) - The port for the web ui to run at
 * `plugins` (Parent):
+
     **Installing plugins**
     * To install a plugin, write the full plugin name indented under `plugins`, and then `enabled: true` indented under that.
     * For example
@@ -39,7 +40,15 @@
 
 ### `nodered`
 **Note:** Node-RED installation can take a while, up to 15 minutes. Do not worry if it looks stuck.
-* `enabled` (true/false)
+* `flows` (Path) - Optionally provide a `.json` file to import existing work. Can leave empty for new environment. Will not overwrite if flows.json is already present at `~/.node-red`
+* `plugins` (Parent):
+    * Syntax is the same as for Homebridge plugins.
+    * For example
+    ```
+    plugins:
+        node-red-contrib-homekit-bridged:
+            enabled: true
+    ````
 
 ### `pai`
 **Depends:** `python311`. Installed automatically when pai is enabled.

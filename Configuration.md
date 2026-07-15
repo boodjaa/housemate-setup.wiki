@@ -67,6 +67,8 @@
 
 # Plugin-specific Configuration
 
+You can skip this if you intend to restore a Homebridge backup.
+
 ## Flat-file Configuration
 Any plugins that do not have specific configuration schema can have flat YAML config that will be converted to JSON during installation
 

@@ -1,3 +1,5 @@
+This document is AI generated.
+
 # Homebridge Plugin Configuration
 
 Plugins are configured under the `homebridge.plugins` key in `config.yaml`. Every plugin entry has at minimum:

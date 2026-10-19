@@ -13,10 +13,8 @@ Using [Raspberry Pi Imager](https://www.raspberrypi.com/software/),
 
 Once the image has been written, power on the Pi. Find its IP address on the network.
 
-9. Connect via SSH: `ssh admin@192.168.x.x`
+9. Connect via SSH: `ssh admin@192.168.x.x` or open a graphical terminal window
 10. Proceed to [Obtaining the Script](Pre‐Install-Steps#obtaining-script)
-
-For a headless install, see [Headless Install](Headless-Install)
 
 ## Obtaining Script
 Download the script
@@ -27,5 +25,5 @@ Enter script directory
 
 Create a config
 - Use the template: `cp config.example.yaml config.yaml`
-- Or use your own
+- Or use your own config
 - See [Configuring Script](Configuration) for config guide

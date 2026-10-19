@@ -17,6 +17,7 @@ Otherwise, the log will be saved there to check later if needed.
 Note that the following services are not started automatically by the script:
 * `wg-quick@wg0.service`
 * `mosquitto.service`
+
 These will run after the next reboot, but otherwise need to be started manually if needed now.
 
 If node-RED was installed, navigate to the web interface at http://localhost:1880 and install any relevant plugins manually.

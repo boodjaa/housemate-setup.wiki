@@ -35,7 +35,6 @@ Note that the following services are not started automatically by the script:
 
 These will run after the next reboot, but otherwise need to be started manually if needed now.
 
-If node-RED was installed, navigate to the web interface at http://localhost:1880 and install any relevant plugins manually.
 
 Finally, make sure to copy the WireGuard client **Public key** to the **server** configuration. The key is displayed on the screen and also saved to a `wireguard_public_key.txt` in the working directory.
 

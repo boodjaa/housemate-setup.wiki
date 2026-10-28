@@ -1,3 +1,18 @@
+## Pre-run checklist
+config.yaml
+
+`base`
+- [ ] Healthcheck ID correct syntax
+
+`homebridge`
+- [ ] Client ID set to bridge name. i.e displays as "Homebridge [ClientID]" in WebUI (optional, recommended)
+- [ ] Correct plugins enabled, names are correct
+
+`wireguard`
+- [ ] Endpoint set
+- [ ] Server public key set. The one in the example config is not valid.
+- [ ] Address set
+
 ## Running the Script
 From within the cloned `housemate-setup` directory, run:
 ```
@@ -22,4 +37,22 @@ These will run after the next reboot, but otherwise need to be started manually 
 
 If node-RED was installed, navigate to the web interface at http://localhost:1880 and install any relevant plugins manually.
 
-Finally, make sure to copy the WireGuard client **Public key** to the **server** configuration. The key is displayed on the screen and also saved to a `wireguard_public_key.txt` in the working directory. <- `cat ~/housemate-setup/wireguard_public_key.txt`
+Finally, make sure to copy the WireGuard client **Public key** to the **server** configuration. The key is displayed on the screen and also saved to a `wireguard_public_key.txt` in the working directory.
+
+- E.g `cat ~/housemate-setup/wireguard_public_key.txt`
+
+### WireGuard Server setup
+
+1. Add peer (Button with person and "+")
+- Set a display name. I.e same as Client ID for consistency
+- Linked user: leave as is
+- Private key: leave blank
+- Public key: from client (`wireguard_public_key.txt`)
+- Preshared key: leave blank
+- Endpoint public key: use **Server** public key (same one from config.yaml)
+- IP address: Use same address in client config.yaml, remember to append `/32`
+- Extra allowed IP addresses: Enter same as field IP address
+- Keepalive: 25
+- MTU: 1420
+
+Leave the rest blank

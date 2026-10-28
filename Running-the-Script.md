@@ -55,3 +55,7 @@ Finally, make sure to copy the WireGuard client **Public key** to the **server**
 - MTU: 1420
 
 Leave the rest blank
+
+### Homebridge note
+- to retain cache the backup must be restored using the version of HB used to create the backup.
+- wind HB back to the version installed on client instance, then restore backup. thereafter can roll forward.

@@ -1,17 +1,12 @@
-## Pre-run checklist
-config.yaml
+## Pre-run check
 
-`base`
-- [ ] Healthcheck ID correct syntax
+Run the YAML linter
 
-`homebridge`
-- [ ] Client ID set to bridge name. i.e displays as "Homebridge [ClientID]" in WebUI (optional, recommended)
-- [ ] Correct plugins enabled, names are correct
+```
+chmod +x linter/lint.py
+./linter/lint.py config.yaml
+```
 
-`wireguard`
-- [ ] Endpoint set
-- [ ] Server public key set. The one in the example config is not valid.
-- [ ] Address set
 
 ## Running the Script
 From within the cloned `housemate-setup` directory, run:
